@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CANDLE AURA | Modern Scents</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav id="topNav">
+        <a href="#" class="logo">
+            <span>Candle</span><span>Aura</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#shop">Collection</a></li>
+            <li><a href="#concierge">Concierge</a></li>
+            <li><a href="#shop" style="color: var(--logo-accent); opacity: 1;">Explore</a></li>
+        </ul>
+        <div class="cart-trigger" onclick="toggleCart()">
+            Bag (<span id="count">0</span>)
+        </div>
+    </nav>
+
+    <section id="shop" class="shop-container">
+        <h2 class="section-title">2026 Signature Scents</h2>
+        <div class="bento-grid">
+            <div class="product-card p1-large" onclick="addToCart('Lavender Bliss', 499)">
+                <div class="badge">Bestseller</div>
+                <img src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=1080/da/cms-assets/cms/product/6e76e52a-2a55-4bc0-a6b7-9dfc289fc3e7.png" class="product-card-image" alt="Lavender">
+                <div class="card-content-overlay">
+                    <h3>Lavender Bliss</h3>
+                    <p>₹499</p>
+                </div>
+                <div class="card-interaction"><button class="add-btn">Add to Bag</button></div>
+            </div>
+
+            <div class="product-card p2-small" onclick="addToCart('Rose Glow', 599)">
+                <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?q=80&w=1000&auto=format&fit=crop" class="product-card-image" alt="Rose">
+                <div class="card-content-overlay">
+                    <h3>Rose Glow</h3>
+                    <p>₹599</p>
+                </div>
+                <div class="card-interaction"><button class="add-btn">Add to Bag</button></div>
+            </div>
+
+            <div class="product-card p3-small" onclick="addToCart('Vanilla Dream', 699)">
+                <img src="https://images.unsplash.com/photo-1596433809252-260c2745dfdd?q=80&w=1000&auto=format&fit=crop" class="product-card-image" alt="Vanilla">
+                <div class="card-content-overlay">
+                    <h3>Vanilla Dream</h3>
+                    <p>₹699</p>
+                </div>
+                <div class="card-interaction"><button class="add-btn">Add to Bag</button></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="concierge" style="padding: 150px 5%; text-align: center;">
+        <h2 style="font-family: 'Playfair Display'; font-size: 3rem;">Concierge</h2>
+        <p>A Personal Guide to Your Scent Aura.</p>
+    </section>
+
+    <div id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Bag</h2>
+            <span class="close-cart" onclick="toggleCart()">✕</span>
+        </div>
+        <div id="itemsList"></div>
+        <div class="cart-footer">
+            <div class="cart-total-line">Total: ₹<span id="totalPrice">0</span></div>
+            <div class="checkout-form">
+                <textarea id="address" placeholder="Enter Delivery Address..."></textarea>
+                <select id="paymentMethod">
+                    <option value="upi">UPI / QR Scan</option>
+                    <option value="card">Credit Card</option>
+                    <option value="cod">Cash on Delivery</option>
+                </select>
+                <button class="checkout-btn" onclick="placeOrder()">Place Order</button>
+            </div>
+        </div>
+    </div>
+    <footer class="modern-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo"><span>Candle</span><span>Aura</span></a>
+                <p>Crafting artisanal light for modern sanctuaries since 2026..</p>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#shop">Shop All</a></li>
+                    <li><a href="#concierge">Concierge</a></li>
+                    <li><a href="#">Our Story</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>hello@candleaura.com</p>
+                <div class="social-icons">
+    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CANDLE AURA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

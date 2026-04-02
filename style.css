@@ -1,0 +1,200 @@
+:root {
+    --bg: #fdfbf7;
+    --logo-main: #333333;
+    --logo-accent: #c5a059;
+    --card-text: #ffffff;
+    --glass: rgba(255, 255, 255, 0.9);
+    --depth-aura: rgba(197, 160, 89, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--logo-main);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+nav {
+    position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between;
+    align-items: center; padding: 20px 5%; background: var(--glass);
+    backdrop-filter: blur(15px); z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+}
+
+.logo { display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; text-decoration: none; color: inherit; }
+.logo span:last-child { color: var(--logo-accent); font-family: serif; font-weight: bold; margin-left: 5px; }
+
+.nav-links { list-style: none; display: flex; }
+.nav-links li a { text-decoration: none; color: var(--logo-main); margin-left: 30px; font-size: 0.9rem; font-weight: 500; opacity: 0.7; transition: 0.3s; }
+.nav-links li a:hover { opacity: 1; color: var(--logo-accent); }
+
+.cart-trigger { background: #f4f2ef; padding: 8px 18px; border-radius: 50px; cursor: pointer; font-size: 0.8rem; font-weight: 600; margin-left: 30px; transition: 0.3s; }
+
+.shop-container { padding: 120px 5% 80px; }
+.section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 50px; }
+
+/* 4D BENTO GRID RESTORED */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 350px);
+    gap: 25px;
+    perspective: 1200px; /* Crucial for 4D */
+}
+
+.product-card {
+    position: relative; border-radius: 24px; overflow: hidden; cursor: pointer;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.p1-large { grid-column: span 2; grid-row: span 2; }
+
+/* 4D EFFECT RESTORED */
+.product-card:hover {
+    transform: translateY(-15px) rotateX(4deg) rotateY(-4deg);
+    box-shadow: 0 30px 60px -12px rgba(0,0,0,0.2), 0 0 40px var(--depth-aura);
+}
+
+.product-card-image { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+.product-card:hover .product-card-image { transform: scale(1.08); }
+
+.badge { position: absolute; top: 20px; left: 20px; font-size: 0.75rem; color: var(--logo-main); background: rgba(255,255,255, 0.5); backdrop-filter: blur(5px); padding: 5px 12px; border-radius: 20px; z-index: 2; }
+
+.card-content-overlay {
+    position: absolute; bottom: 0; width: 100%; padding: 25px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+    color: white; transform: translateZ(30px); /* 3D Depth for text */
+}
+
+.add-btn { background: var(--logo-accent); border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-weight: 700; text-transform: uppercase; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+/* CART & REMOVE BUTTON */
+#cartSidebar {
+    position: fixed; right: -100%; top: 0; width: 380px; height: 100vh;
+    background: white; z-index: 1001; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 30px; display: flex; flex-direction: column;
+}
+#cartSidebar.active { right: 0; }
+
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+.remove-btn { color: #ff4d4d; font-size: 0.7rem; font-weight: 700; cursor: pointer; background: #fff1f1; padding: 4px 8px; border-radius: 4px; }
+
+.checkout-form textarea, .checkout-form select { width: 100%; margin-top: 10px; padding: 12px; border: 1px solid #eee; border-radius: 10px; font-family: inherit; }
+.checkout-btn { width: 100%; padding: 15px; background: var(--logo-main); color: white; border: none; border-radius: 12px; margin-top: 15px; cursor: pointer; font-weight: 700; }
+
+/* RESPONSIVENESS RESTORED */
+@media (max-width: 900px) {
+    .bento-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .p1-large { grid-column: span 1; height: 400px; }
+    .product-card { height: 350px; }
+}
+/* ... Keep all your existing root, nav, bento-grid, and 4D card CSS ... */
+
+/* NEW FOOTER STYLING */
+.modern-footer {
+    background: #ffffff;
+    padding: 80px 5% 30px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.footer-brand p {
+    margin-top: 15px;
+    max-width: 300px;
+    opacity: 0.6;
+    font-size: 0.9rem;
+}
+
+.footer-links h4, .footer-contact h4 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.footer-links ul { list-style: none; }
+.footer-links ul li { margin-bottom: 10px; }
+.footer-links ul li a { text-decoration: none; color: inherit; opacity: 0.6; font-size: 0.9rem; transition: 0.3s; }
+.footer-links ul li a:hover { opacity: 1; color: var(--logo-accent); }
+
+.social-icons { margin-top: 15px; display: flex; gap: 15px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(0,0,0,0.03);
+    font-size: 0.75rem;
+    opacity: 0.4;
+    letter-spacing: 1px;
+}
+
+/* ENHANCED RESPONSIVENESS (Without changing original grid logic) */
+@media (max-width: 1024px) {
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+    }
+    .p1-large { grid-column: span 2; height: 450px; }
+    .product-card { height: 380px; }
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+    .footer-brand p { margin: 15px auto; }
+    .social-icons { justify-content: center; }
+    
+    .nav-links { display: none; } /* Mobile cleanup */
+    
+    .section-title { font-size: 2rem; }
+    
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+    .p1-large { grid-column: span 1; height: 400px; }
+}
+
+@media (max-width: 480px) {
+    #cartSidebar { width: 100%; } /* Full width cart on phones */
+    .shop-container { padding-top: 100px; }
+    .product-card { height: 320px; }
+}
+/* Social Icons Styling */
+.social-icons {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    color: var(--logo-main); /* Dark charcoal from your logo */
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    color: var(--logo-accent); /* Gold from your logo */
+    transform: translateY(-3px); /* Subtle 4D lift */
+}
+
+/* Ensure footer text stays centered on mobile */
+@media (max-width: 768px) {
+    .social-icons {
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+}
